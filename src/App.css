@@ -1,0 +1,599 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap');
+
+/* Boje (tamna tema):
+   #141311 – najtamnija (gornja traka, footer)
+   #1c1b19 – pozadina stranice
+   #262522 – kartice
+   #33312d – obrubi
+   #bdb9b2 – sivi tekst
+   #e8702a – narančasta
+*/
+
+body{
+	font-family: "Barlow", sans-serif;
+	color: #f1efea;
+	background-color: #1c1b19;
+	font-size: 17px;
+}
+
+h1, h2, h3{
+	font-family: "Barlow Condensed", sans-serif;
+	font-weight: 700;
+	text-transform: uppercase;
+	color: #FFF;
+}
+
+a{
+	text-decoration: none;
+	color: #f08a4b;
+}
+
+a:hover{
+	color: #e8702a;
+}
+
+/* Gumbi */
+.btn-cta, .btn-obrub{
+	font-family: "Barlow Condensed", sans-serif;
+	font-size: 20px;
+	font-weight: 700;
+	text-transform: uppercase;
+	border-radius: 2px;
+	padding: 10px 22px;
+	display: inline-block;
+	border: 2px solid #e8702a;
+}
+
+.btn-cta{
+	background-color: #e8702a;
+	color: #FFF;
+}
+
+.btn-cta:hover{
+	background-color: #c95a18;
+	border-color: #c95a18;
+	color: #FFF;
+}
+
+.btn-obrub{
+	color: #FFF;
+	border-color: #FFF;
+	margin-left: 12px;
+}
+
+.btn-obrub:hover{
+	background-color: #FFF;
+	color: #1c1b19;
+}
+
+.nadnaslov{
+	font-family: "Barlow Condensed", sans-serif;
+	font-size: 16px;
+	font-weight: 700;
+	letter-spacing: 3px;
+	text-transform: uppercase;
+	color: #e8702a;
+	margin-bottom: 8px;
+}
+
+/* Header */
+.topbar{
+	background-color: #141311;
+	color: #FFF;
+	font-size: 14px;
+	padding: 6px 0;
+}
+
+.topbar a{
+	color: #FFF;
+	margin-right: 24px;
+}
+
+.topbar svg{
+	color: #e8702a;
+	margin-right: 4px;
+}
+
+.navbar{
+	background-color: #262522;
+	border-bottom: 4px solid #e8702a;
+}
+
+/* Logo je crn na bijelom – okrenemo ga u bijeli na tamnoj podlozi */
+.logo{
+	height: 44px;
+	filter: invert(1);
+	mix-blend-mode: screen;
+}
+
+.navbar-expand-md .navbar-nav .nav-link{
+	font-family: "Barlow Condensed", sans-serif;
+	color: #FFF;
+	font-size: 20px;
+	font-weight: 700;
+	text-transform: uppercase;
+	padding-left: 12px;
+	padding-right: 12px;
+}
+
+.navbar-expand-md .navbar-nav .nav-link.active,
+.navbar-expand-md .navbar-nav .nav-link:hover{
+	color: #e8702a;
+}
+
+.navbar .btn-cta{
+	font-size: 17px;
+	margin: 10px 0;
+}
+
+/* Hero */
+.hero{
+	background-color: #4a4741;
+	background-image: linear-gradient(90deg, rgba(20,19,17,0.92), rgba(20,19,17,0.45)), url("../public/hero-glazura.jpg");
+	background-size: cover;
+	background-position: center;
+	color: #FFF;
+	padding: 120px 0;
+}
+
+.hero h1{
+	font-size: 72px;
+	font-weight: 800;
+	line-height: 1;
+	margin-bottom: 24px;
+}
+
+.hero h1 span{
+	color: #e8702a;
+}
+
+.hero p{
+	font-size: 20px;
+	margin-bottom: 32px;
+}
+
+/* Naslov unutarnjih stranica (Galerija, Cjenik, Kontakt) – manja verzija heroja */
+.naslov-stranice{
+	background-color: #4a4741;
+	background-image: linear-gradient(90deg, rgba(20,19,17,0.94), rgba(20,19,17,0.6)), url("../public/hero-glazura.jpg");
+	background-size: cover;
+	background-position: center 60%;
+	padding: 70px 0 60px;
+	border-bottom: 4px solid #e8702a;
+}
+
+.naslov-stranice h1{
+	font-size: 64px;
+	font-weight: 800;
+	margin-bottom: 8px;
+}
+
+.naslov-stranice p:last-child{
+	color: #d9d6d0;
+	font-size: 19px;
+	margin: 0;
+}
+
+/* Kartice (usluge, koraci, cjenik, kontakt) */
+.box{
+	background-color: #262522;
+	padding: 24px;
+	border-radius: 4px;
+	border-top: 4px solid #e8702a;
+	height: 100%;
+}
+
+.box h2{
+	font-size: 26px;
+	margin-bottom: 12px;
+}
+
+.box p{
+	color: #bdb9b2;
+}
+
+.usluge, .koraci, .featured-works{
+	padding: 80px 0;
+}
+
+.usluge h3, .koraci h3, .featured-works h3{
+	font-size: 44px;
+	margin-bottom: 32px !important;
+}
+
+.usluge .col-md-6, .koraci .col-md-6{
+	margin-bottom: 24px;
+}
+
+.usluge .box{
+	border-top-color: #4a4741;
+}
+
+.usluge .box:hover{
+	border-top-color: #e8702a;
+}
+
+.koraci{
+	background-color: #141311;
+}
+
+.koraci .broj{
+	font-family: "Barlow Condensed", sans-serif;
+	font-size: 60px;
+	font-weight: 800;
+	color: #e8702a;
+}
+
+/* Izvedeni radovi na početnoj */
+.rad img{
+	width: 100%;
+	height: 260px;
+	object-fit: cover;
+	border-radius: 4px;
+	margin-bottom: 14px;
+}
+
+.rad h2{
+	font-size: 26px;
+}
+
+.rad p{
+	color: #bdb9b2;
+}
+
+/* Poziv na dnu početne – narančasta traka */
+.poziv{
+	background-color: #e8702a;
+	color: #FFF;
+	text-align: center;
+	padding: 70px 0;
+}
+
+.poziv h2{
+	font-size: 44px;
+}
+
+.poziv p{
+	margin-bottom: 24px;
+}
+
+.poziv .btn-cta{
+	background-color: #1c1b19;
+	border-color: #1c1b19;
+}
+
+.poziv .btn-cta:hover{
+	background-color: #000;
+	border-color: #000;
+}
+
+/* Unutarnje stranice */
+.stranica, .galerija{
+	padding-top: 50px;
+	padding-bottom: 80px;
+}
+
+.stranica .col-md-4, .stranica .col-md-6{
+	margin-bottom: 24px;
+}
+
+.stranica > .row > div > p{
+	color: #bdb9b2;
+}
+
+.ukupno{
+	font-size: 22px;
+}
+
+.ukupno strong{
+	color: #f08a4b;
+}
+
+/* Pravila privatnosti i Politika kolačića */
+.tekst-stranice{
+	padding: 40px;
+}
+
+.tekst-stranice h2{
+	font-size: 26px;
+	margin-top: 28px;
+}
+
+.tekst-stranice p, .tekst-stranice li{
+	color: #d9d6d0;
+	line-height: 1.7;
+}
+
+.tekst-stranice strong{
+	color: #FFF;
+}
+
+.tekst-stranice .datum{
+	color: #e8702a;
+	font-weight: 600;
+}
+
+/* Tablica i obrasci na tamnoj pozadini */
+.table{
+	--bs-table-bg: #262522;
+	--bs-table-border-color: #33312d;
+}
+
+.table th{
+	color: #e8702a;
+	font-family: "Barlow Condensed", sans-serif;
+	text-transform: uppercase;
+	font-size: 18px;
+}
+
+.form-control, .form-select{
+	background-color: #1c1b19;
+	border-color: #3d3b37;
+	color: #FFF;
+}
+
+.form-control:focus, .form-select:focus{
+	background-color: #1c1b19;
+	border-color: #e8702a;
+	box-shadow: 0 0 0 0.2rem rgba(232,112,42,0.25);
+	color: #FFF;
+}
+
+.form-check-input:checked{
+	background-color: #e8702a;
+	border-color: #e8702a;
+}
+
+.form-label{
+	color: #d9d6d0;
+	font-weight: 600;
+}
+
+/* Galerija */
+.prije-poslije-blok{
+	background-color: #262522;
+	padding: 20px;
+	border-radius: 4px;
+	border-top: 4px solid #e8702a;
+	margin: 0 0 40px 0;
+}
+
+.prije-poslije-blok h2{
+	font-size: 34px;
+}
+
+.prije-poslije-blok p{
+	color: #bdb9b2;
+}
+
+.prije-poslije-blok strong{
+	color: #FFF;
+}
+
+/* Video u galeriji (16:9) */
+.video-okvir{
+	position: relative;
+	aspect-ratio: 16 / 9;
+	background-color: #141311;
+	border-radius: 4px;
+	overflow: hidden;
+}
+
+.video-okvir video,
+.video-okvir iframe{
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	border: 0;
+	object-fit: cover;
+}
+
+@media (max-width: 991px){
+	.video-blok .col-lg-4{
+		margin-top: 20px;
+	}
+}
+
+.pp-slike{
+	position: relative;
+	height: 480px;
+	overflow: hidden;
+	border-radius: 4px;
+}
+
+.pp-slike img{
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.pp-crta{
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	width: 4px;
+	margin-left: -2px;
+	background-color: #FFF;
+}
+
+.pp-oznaka{
+	position: absolute;
+	top: 14px;
+	font-family: "Barlow Condensed", sans-serif;
+	font-weight: 700;
+	text-transform: uppercase;
+	color: #FFF;
+	background-color: #141311;
+	padding: 2px 12px;
+}
+
+.pp-lijevo{
+	left: 14px;
+}
+
+.pp-desno{
+	right: 14px;
+	background-color: #e8702a;
+}
+
+.prije-poslije .form-range{
+	margin-top: 14px;
+}
+
+/* Klizači u narančastoj boji (inače su Bootstrap plavi) */
+.form-range::-webkit-slider-thumb{
+	background-color: #e8702a;
+}
+
+.form-range::-moz-range-thumb{
+	background-color: #e8702a;
+}
+
+.galerija .form-select{
+	margin-bottom: 24px;
+}
+
+.galerija-slika{
+	position: relative;
+	margin-bottom: 24px;
+	cursor: pointer;
+	overflow: hidden;
+	border-radius: 4px;
+	background-color: #262522;
+}
+
+.galerija-slika img{
+	width: 100%;
+	height: 400px;
+	object-fit: cover;
+	transition: transform 0.4s;
+}
+
+.galerija-slika:hover img{
+	transform: scale(1.05);
+}
+
+.galerija-slika p{
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	margin: 0;
+	padding: 30px 14px 12px;
+	color: #FFF;
+	font-weight: 600;
+	background: linear-gradient(transparent, rgba(0,0,0,0.85));
+}
+
+/* Velika slika (klik na sliku u galeriji) */
+.velika-slika{
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 1000;
+	background-color: rgba(0,0,0,0.92);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 40px;
+	cursor: pointer;
+}
+
+.velika-slika img{
+	max-width: 100%;
+	max-height: 85vh;
+}
+
+.velika-slika p{
+	color: #FFF;
+	margin-top: 14px;
+}
+
+/* Footer */
+.footer{
+	background-color: #141311;
+	color: #bdb9b2;
+	text-align: center;
+	padding: 50px 0 20px;
+	border-top: 4px solid #e8702a;
+}
+
+.footer-logo{
+	height: 44px;
+	filter: invert(1);
+	mix-blend-mode: screen;
+	margin-bottom: 20px;
+}
+
+.footer a{
+	color: #FFF;
+	margin: 0 12px;
+}
+
+.footer a:hover{
+	color: #e8702a;
+}
+
+.footer p{
+	font-size: 15px;
+}
+
+/* Mobitel */
+@media (max-width: 767px){
+	.hero{
+		padding: 70px 0;
+	}
+
+	.hero h1{
+		font-size: 48px;
+	}
+
+	.naslov-stranice h1{
+		font-size: 44px;
+	}
+
+	.btn-obrub{
+		margin-left: 0;
+		margin-top: 12px;
+	}
+
+	.pp-slike{
+		height: 280px;
+	}
+
+	.galerija-slika img{
+		height: 240px;
+	}
+}
+
+/* Poruka ispod forme na Kontaktu (poslano / greška) */
+.forma-poruka{
+	margin: 16px 0 0;
+	padding: 12px 16px;
+	border-radius: 4px;
+	font-weight: 600;
+}
+
+.forma-uspjeh{
+	background-color: rgba(63, 185, 80, 0.15);
+	border-left: 4px solid #3fb950;
+	color: #c9f5d0;
+}
+
+.forma-greska{
+	background-color: rgba(232, 112, 42, 0.15);
+	border-left: 4px solid #e8702a;
+	color: #ffd2b5;
+}
+
+.btn-cta:disabled{
+	opacity: 0.6;
+	cursor: wait;
+}
