@@ -1,0 +1,25 @@
+# R&F Glazure
+
+> R&F obrt za građevinarstvo izvodi strojne cementne glazure (estrihe) za stanove, kuće, terase i poslovne prostore u Zagrebu i okolici.
+
+Usluge: strojna glazura, glazura na podnom grijanju, terase i balkoni, izolacija i priprema.
+
+Cijena ovisi o pristupu gradilištu, katu, lokaciji i debljini glazure te se daje nakon izlaska na teren.
+
+## Stranice
+
+- [Početna](./): usluge i način rada
+- [Galerija radova](reference): izvedeni radovi, prije/poslije i video
+- [Kontakt](kontakt): obrazac za upit i ponudu
+
+## Kontakt
+
+- [+385 91 621 1235](tel:+385916211235): telefon
+- [+385 97 711 2054](tel:+385977112054): telefon
+- [glazurestrojne@gmail.com](mailto:glazurestrojne@gmail.com): e-mail
+- Adresa: Medvejska ulica 2, 10040 Zagreb
+
+## Optional
+
+- [Pravila privatnosti](privatnost): obrada osobnih podataka
+- [Politika kolačića](kolacici): kolačići i vanjski sadržaj

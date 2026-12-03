@@ -1,14 +1,21 @@
 import { useState, useEffect } from "react";
+import { javno } from "../adresa";
 
 export const WP_URL = "";
 const KATEGORIJA_SLUG = "galerija";
 
 const lokalniRadovi = [
-    { naslov: "Kuća – svježa glazura", vrsta: "Stanovi i kuće", slika: "/galerija/svjeza-glazura-hodnik.jpg", opis: "Tek ugrađena strojna glazura u prizemlju, uz stubište i rubne trake." },
-    { naslov: "Soba – gotova glazura", vrsta: "Stanovi i kuće", slika: "/galerija/gotova-glazura-soba.jpg", opis: "Osušena, ravna glazura spremna za parket ili pločice." },
-    { naslov: "Terasa – gotova glazura", vrsta: "Terase i balkoni", slika: "/galerija/terasa-poslije.jpg", opis: "Strojna glazura na natkrivenoj terasi, spremna za završni sloj." },
-    { naslov: "Terasa – priprema", vrsta: "Terase i balkoni", slika: "/galerija/terasa-prije.jpg", opis: "Rubne trake i PE folija prije ugradnje glazure." },
-    { naslov: "Naš stroj za glazuru", vrsta: "", slika: "/galerija/stroj-za-glazuru.jpg", opis: "Mješalica i pumpa za strojnu glazuru – materijal ide crijevom ravno na mjesto ugradnje." },
+    { naslov: "Kuća – svježa glazura", vrsta: "Stanovi i kuće", slika: "/galerija/svjeza-glazura-hodnik-800.webp", velika: "/galerija/svjeza-glazura-hodnik-1600.webp", opis: "Tek ugrađena strojna glazura u prizemlju, uz stubište i rubne trake." },
+    { naslov: "Soba – gotova glazura", vrsta: "Stanovi i kuće", slika: "/galerija/gotova-glazura-soba-800.webp", velika: "/galerija/gotova-glazura-soba-1600.webp", opis: "Osušena, ravna glazura spremna za parket ili pločice." },
+    { naslov: "Terasa – gotova glazura", vrsta: "Terase i balkoni", slika: "/galerija/terasa-poslije-800.webp", velika: "/galerija/terasa-poslije-1600.webp", opis: "Strojna glazura na natkrivenoj terasi, spremna za završni sloj." },
+    { naslov: "Terasa – priprema", vrsta: "Terase i balkoni", slika: "/galerija/terasa-prije-800.webp", velika: "/galerija/terasa-prije-1600.webp", opis: "Rubne trake i PE folija prije ugradnje glazure." },
+    { naslov: "Potkrovlje – gotova glazura", vrsta: "Stanovi i kuće", slika: "/galerija/potkrovlje-glazura-800.webp", velika: "/galerija/potkrovlje-glazura-1600.webp", opis: "Velika prostorija u potkrovlju s ravnom strojnom glazurom i rubnim trakama uz zidove." },
+    { naslov: "Hodnik – svježa glazura", vrsta: "Stanovi i kuće", slika: "/galerija/hodnik-glazura-800.webp", velika: "/galerija/hodnik-glazura-1600.webp", opis: "Tek zaglađena glazura u dugom hodniku, rubovi zaštićeni trakom." },
+    { naslov: "Soba – zaglađena glazura", vrsta: "Stanovi i kuće", slika: "/galerija/soba-glazura-balkon-800.webp", velika: "/galerija/soba-glazura-balkon-1600.webp", opis: "Strojno zaglađena glazura u sobi s izlazom na balkon." },
+    { naslov: "Glazura preko podnog grijanja", vrsta: "Podno grijanje", slika: "/galerija/podno-grijanje-ugradnja-800.webp", velika: "/galerija/podno-grijanje-ugradnja-1600.webp", opis: "Materijal ide crijevom izravno preko cijevi podnog grijanja." },
+    { naslov: "Ravnanje glazure letvom", vrsta: "Podno grijanje", slika: "/galerija/ravnanje-glazure-800.webp", velika: "/galerija/ravnanje-glazure-1600.webp", opis: "Poravnavanje svježe glazure letvom prije zaglađivanja." },
+    { naslov: "Strojno zaglađivanje", vrsta: "", slika: "/galerija/strojno-zagladivanje-800.webp", velika: "/galerija/strojno-zagladivanje-1600.webp", opis: "Zaglađivanje glazure strojem za ravnu i čvrstu površinu." },
+    { naslov: "Naš stroj za glazuru", vrsta: "", slika: "/galerija/stroj-za-glazuru-800.webp", velika: "/galerija/stroj-za-glazuru-1600.webp", opis: "Mješalica i pumpa za strojnu glazuru – materijal ide crijevom ravno na mjesto ugradnje." },
 ];
 
 // WordPress šalje naslove i sažetke kao HTML (npr. "&#8211;" i <p>) – pretvori u običan tekst
@@ -59,8 +66,20 @@ export function useRadovi() {
     return radovi;
 }
 
+// Manje verzije lokalnih slika (scripts/slike.py) – preglednik uzme najmanju koja je dovoljno oštra
+export function velicineSlike(rad) {
+    if (!rad.slika.startsWith("/galerija/")) return undefined;
+    const ime = javno(rad.slika.replace("-800.webp", ""));
+    return ime + "-480.webp 480w, " + ime + "-680.webp 680w, " + ime + "-800.webp 800w";
+}
+
+// Velika slika kad se klikne u galeriji
+export function velikaSlika(rad) {
+    return rad.velika ? javno(rad.velika) : slikaRada(rad);
+}
+
 // Kad rad nema svoju sliku, prikaži sivu zamjensku
 export function slikaRada(rad) {
-    if (rad.slika) return rad.slika;
+    if (rad.slika) return javno(rad.slika);
     return "https://placehold.co/600x800/33312d/8a867f?text=Fotografija";
 }

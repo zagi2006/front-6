@@ -1,0 +1,9 @@
+# Netlify: koliko dugo preglednik pamti datoteke
+/static/*
+  Cache-Control: public, max-age=31536000, immutable
+/galerija/*
+  Cache-Control: public, max-age=2592000
+/*.webp
+  Cache-Control: public, max-age=2592000
+/favicon.ico
+  Cache-Control: public, max-age=2592000

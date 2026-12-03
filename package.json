@@ -2,6 +2,7 @@
   "name": "rf-glazure",
   "version": "0.1.0",
   "private": true,
+  "homepage": "/gzagorec",
   "dependencies": {
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^6.9.1",
@@ -16,6 +17,9 @@
     "web-vitals": "^2.1.4"
   },
   "scripts": {
+    "prestart": "node scripts/bootstrap-mini.js",
+    "prebuild": "node scripts/bootstrap-mini.js",
+    "postbuild": "node scripts/prerender.js",
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",

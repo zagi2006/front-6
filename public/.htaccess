@@ -9,10 +9,16 @@
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
   # 2) Podstranice (/cjenik, /kontakt, /reference ...) – ako datoteka ne postoji,
-  #    pošalji index.html pa React prikaže pravu stranicu (inače osvježavanje daje 404)
+  #    pošalji shell.html pa React prikaže pravu stranicu (inače osvježavanje daje 404)
+  RewriteRule ^\.well-known/ard\.json$ ard.json [L]
+  # /cjenik -> cjenik.html (gotova stranica iz scripts/prerender.js)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+)$ $1.html [L]
+  # sve ostalo -> shell.html
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule ^ index.html [L]
+  RewriteRule ^ shell.html [L]
 </IfModule>
 
 # 3) Kompresija teksta (HTML, CSS, JS) – brže učitavanje

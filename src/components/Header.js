@@ -1,3 +1,4 @@
+import { javno } from "../adresa";
 import { Link, NavLink } from 'react-router-dom';
 import { Telephone, GeoAlt } from 'react-bootstrap-icons';
 
@@ -16,7 +17,7 @@ function Header() {
         <nav className="navbar navbar-expand-md">
         <div className="container">
           <Link className="navbar-brand" to="/">
-            <img src="/logo-rf.webp" alt="R&F strojne glazure" className="logo" />
+            <img src={javno("/slike/logo-rf-360.webp")} width="119" height="44" alt="R&F strojne glazure" className="logo" />
           </Link>
           <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
             <span className="navbar-toggler-icon"></span>
@@ -28,9 +29,6 @@ function Header() {
               </li>
               <li className="nav-item">
                 <NavLink className="nav-link" to="/reference">Galerija</NavLink>
-              </li>
-              <li className="nav-item">
-                <NavLink className="nav-link" to="/cjenik">Cjenik</NavLink>
               </li>
               <li className="nav-item">
                 <NavLink className="nav-link" to="/kontakt">Kontakt</NavLink>

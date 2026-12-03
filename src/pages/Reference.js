@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import PrijePoslije from "../components/PrijePoslije";
 import VideoBlok from "../components/VideoBlok";
-import { useRadovi, slikaRada } from "../components/radovi";
+import { useRadovi, slikaRada, velicineSlike, velikaSlika } from "../components/radovi";
 
 function Reference(){
 
@@ -32,7 +32,7 @@ function Reference(){
 
           <div className="row align-items-center prije-poslije-blok">
             <div className="col-lg-8">
-              <PrijePoslije prije="/galerija/terasa-prije.jpg" poslije="/galerija/terasa-poslije.jpg" />
+              <PrijePoslije prije="/galerija/terasa-prije" poslije="/galerija/terasa-poslije" />
             </div>
             <div className="col-lg-4">
               <p className="nadnaslov">Prije / poslije</p>
@@ -78,7 +78,7 @@ function Reference(){
                 return (
                   <div className="col-6 col-md-4 col-lg-3" key={rad.naslov}>
                     <div className="galerija-slika" onClick={() => setOtvorenaSlika(rad)}>
-                      <img src={slikaRada(rad)} alt={rad.naslov} />
+                      <img src={slikaRada(rad)} srcSet={velicineSlike(rad)} sizes="(max-width: 767px) 320px, 533px" alt={rad.naslov} width="800" height="600" loading="lazy" />
                       <p>{rad.naslov}</p>
                     </div>
                   </div>
@@ -95,7 +95,7 @@ function Reference(){
         {/* Velika slika – klik bilo gdje zatvara */}
         {otvorenaSlika && (
           <div className="velika-slika" onClick={() => setOtvorenaSlika(null)}>
-            <img src={slikaRada(otvorenaSlika)} alt={otvorenaSlika.naslov} />
+            <img src={velikaSlika(otvorenaSlika)} alt={otvorenaSlika.naslov} />
             <p>{otvorenaSlika.naslov} – {otvorenaSlika.opis}</p>
           </div>
         )}

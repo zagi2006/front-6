@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 function Kolacici(){
 
     return (
@@ -31,7 +33,7 @@ function Kolacici(){
               <p>Kolačiće možete u svakom trenutku pregledati i obrisati u postavkama svog preglednika (Chrome, Firefox, Safari, Edge, Brave…).</p>
 
               <h2>Kontakt</h2>
-              <p>Za pitanja o kolačićima i privatnosti pišite nam na <a href="mailto:glazurestrojne@gmail.com">glazurestrojne@gmail.com</a>. Više o obradi osobnih podataka pročitajte u <a href="/privatnost">Pravilima privatnosti</a>.</p>
+              <p>Za pitanja o kolačićima i privatnosti pišite nam na <a href="mailto:glazurestrojne@gmail.com">glazurestrojne@gmail.com</a>. Više o obradi osobnih podataka pročitajte u <Link to="/privatnost">Pravilima privatnosti</Link>.</p>
             </div>
           </div>
         </div>

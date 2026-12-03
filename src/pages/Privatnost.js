@@ -1,5 +1,6 @@
 // Pravila privatnosti za R&F obrt za građevinarstvo.
-// PRIJE OBJAVE: upiši OIB obrta (mjesto označeno s [OIB]).
+
+import { Link } from "react-router-dom";
 
 function Privatnost(){
 
@@ -19,7 +20,7 @@ function Privatnost(){
               <p className="datum">Vrijedi od: 11. studenoga 2026.</p>
 
               <h2>1. Tko obrađuje vaše podatke</h2>
-              <p>Voditelj obrade osobnih podataka je <strong>R&F obrt za građevinarstvo</strong>, Medvejska ulica 2, 10040 Zagreb, OIB: [OIB]. Za sva pitanja o vašim podacima javite nam se na <a href="mailto:glazurestrojne@gmail.com">glazurestrojne@gmail.com</a> ili na <a href="tel:+385977112054">+385 97 711 2054</a> / <a href="tel:+385916211235">+385 91 621 1235</a>.</p>
+              <p>Voditelj obrade osobnih podataka je <strong>R&F obrt za građevinarstvo</strong>, Medvejska ulica 2, 10040 Zagreb, OIB: 51890201152. Za sva pitanja o vašim podacima javite nam se na <a href="mailto:glazurestrojne@gmail.com">glazurestrojne@gmail.com</a> ili na <a href="tel:+385977112054">+385 97 711 2054</a> / <a href="tel:+385916211235">+385 91 621 1235</a>.</p>
 
               <h2>2. Koje podatke prikupljamo</h2>
               <p>Prikupljamo samo podatke koje nam sami pošaljete kad tražite ponudu ili nas kontaktirate:</p>
@@ -48,7 +49,7 @@ function Privatnost(){
               <p>Imate pravo zatražiti uvid u svoje podatke, ispravak, brisanje, ograničenje obrade i prijenos podataka te uložiti prigovor na obradu. Zahtjev nam pošaljite e-mailom. Ako smatrate da su vam prava povrijeđena, možete se obratiti Agenciji za zaštitu osobnih podataka (AZOP), <a href="https://azop.hr" target="_blank" rel="noreferrer">azop.hr</a>.</p>
 
               <h2>7. Kolačići</h2>
-              <p>Kako stranica koristi kolačiće opisano je u <a href="/kolacici">Politici kolačića</a>.</p>
+              <p>Kako stranica koristi kolačiće opisano je u <Link to="/kolacici">Politici kolačića</Link>.</p>
 
               <h2>8. Izmjene</h2>
               <p>Ova pravila možemo povremeno ažurirati. Važeća verzija uvijek je objavljena na ovoj stranici.</p>

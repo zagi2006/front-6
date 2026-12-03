@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import Heading3 from "../components/Heading3";
-import { useRadovi, slikaRada } from "../components/radovi";
+import NaslovSekcije from "../components/NaslovSekcije";
+import { useRadovi, slikaRada, velicineSlike } from "../components/radovi";
 
 const usluge = [
   { naslov: "Strojna glazura", opis: "Strojno miješanje i ugradnja cementne glazure – ravna i čvrsta podloga za pločice, parket ili laminat." },
@@ -10,7 +10,7 @@ const usluge = [
 ];
 
 const koraci = [
-  { naslov: "Upit", opis: "Pošaljite površinu i vrstu prostora ili izračunajte okvirnu cijenu online." },
+  { naslov: "Upit", opis: "Pošaljite površinu i vrstu prostora, a mi vam javljamo okvirnu cijenu." },
   { naslov: "Izlazak na teren", opis: "Izmjerimo prostor, provjerimo visine i dogovorimo debljinu glazure." },
   { naslov: "Priprema", opis: "Postavljamo izolaciju, foliju i rubne trake te označavamo visinu poda." },
   { naslov: "Strojna ugradnja", opis: "Stroj dolazi na gradilište, glazura se ugrađuje i ravna." },
@@ -29,7 +29,6 @@ function Home(){
               <h1>Ravan pod. Čvrsta podloga. <span>Strojno.</span></h1>
               <p>Izvodimo strojne glazure za stanove, kuće, terase i poslovne prostore – od izolacije do zadnjeg poravnanja.</p>
               <Link className="btn-cta" to="/kontakt">Zatražite ponudu</Link>
-              <Link className="btn-obrub" to="/cjenik">Izračunaj cijenu</Link>
             </div>
           </div>
         </div>
@@ -37,14 +36,14 @@ function Home(){
 
       <div className="usluge">
         <div className="container">
-          <Heading3 title="Usluge" />
+          <NaslovSekcije title="Usluge" />
           <div className="row">
             {
               usluge.map(usluga => {
                 return (
                   <div className="col-md-6 col-lg-3" key={usluga.naslov}>
                     <div className="box">
-                      <h2>{usluga.naslov}</h2>
+                      <h3>{usluga.naslov}</h3>
                       <p>{usluga.opis}</p>
                     </div>
                   </div>
@@ -57,7 +56,7 @@ function Home(){
 
       <div className="koraci">
         <div className="container">
-          <Heading3 title="Kako radimo" />
+          <NaslovSekcije title="Kako radimo" />
           <div className="row">
             {
               koraci.map((korak, index) => {
@@ -65,7 +64,7 @@ function Home(){
                   <div className="col-md-6 col-lg-3" key={korak.naslov}>
                     <div className="box">
                       <span className="broj">0{index + 1}</span>
-                      <h2>{korak.naslov}</h2>
+                      <h3>{korak.naslov}</h3>
                       <p>{korak.opis}</p>
                     </div>
                   </div>
@@ -80,7 +79,7 @@ function Home(){
         <div className="container">
           <div className="row">
             <div className="col-md-6">
-              <Heading3 title="Izvedeni radovi" />
+              <NaslovSekcije title="Izvedeni radovi" />
             </div>
             <div className="col-md-6 text-end">
               <Link to="/reference">Cijela galerija</Link>
@@ -92,8 +91,8 @@ function Home(){
                 return (
                   <div className="col-md-4" key={rad.naslov}>
                     <div className="rad">
-                      <img src={slikaRada(rad)} alt={rad.naslov} />
-                      <h2>{rad.naslov}</h2>
+                      <img src={slikaRada(rad)} srcSet={velicineSlike(rad)} sizes="(max-width: 767px) calc(100vw - 24px), 416px" alt={rad.naslov} width="800" height="600" loading="lazy" />
+                      <h3>{rad.naslov}</h3>
                       <p>{rad.opis}</p>
                     </div>
                   </div>
@@ -107,8 +106,8 @@ function Home(){
       <div className="poziv">
         <div className="container">
           <h2>Koliko košta glazura za vaš prostor?</h2>
-          <p>Upišite kvadraturu i odmah dobijte okvirnu cijenu.</p>
-          <Link className="btn-cta" to="/cjenik">Izračunaj cijenu</Link>
+          <p>Pošaljite nam kvadraturu i javit ćemo vam okvirnu cijenu.</p>
+          <Link className="btn-cta" to="/kontakt">Zatražite ponudu</Link>
         </div>
       </div>
       </>
